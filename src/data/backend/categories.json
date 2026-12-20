@@ -1,0 +1,58 @@
+[
+  {
+    "id": "foundations",
+    "title": "Backend Foundations",
+    "description": "How web applications communicate and how server-side systems fit together.",
+    "icon": "server",
+    "order": 1
+  },
+  {
+    "id": "python",
+    "title": "Python for Backend Development",
+    "description": "The Python language features and project habits useful on the server.",
+    "icon": "code",
+    "order": 2
+  },
+  {
+    "id": "django",
+    "title": "Django Fundamentals",
+    "description": "The pieces of Django used to build and maintain web applications.",
+    "icon": "layers",
+    "order": 3
+  },
+  {
+    "id": "django-rest-framework",
+    "title": "Django REST Framework",
+    "description": "Tools and patterns for designing HTTP APIs with Django.",
+    "icon": "braces",
+    "order": 4
+  },
+  {
+    "id": "database",
+    "title": "Database and PostgreSQL",
+    "description": "Relational data, SQL, and the behavior of a production database.",
+    "icon": "database",
+    "order": 5
+  },
+  {
+    "id": "architecture",
+    "title": "Backend Architecture",
+    "description": "Patterns for structuring services and handling work as systems grow.",
+    "icon": "blocks",
+    "order": 6
+  },
+  {
+    "id": "security-deployment",
+    "title": "Security and Deployment",
+    "description": "Security basics and the tools involved in running software reliably.",
+    "icon": "shield",
+    "order": 7
+  },
+  {
+    "id": "advanced",
+    "title": "Advanced Backend Engineering",
+    "description": "Distributed systems, scale, and performance trade-offs.",
+    "icon": "network",
+    "order": 8
+  }
+]

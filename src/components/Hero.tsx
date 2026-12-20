@@ -1,108 +1,147 @@
+import { ArrowDown, ArrowRight, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { profile } from "@/data/portfolio";
 
-const Hero = () => {
-  return (
-    <section className="min-h-screen flex items-center justify-center bg-hero-bg relative overflow-hidden pt-20 md:pt-24 lg:pt-0 pb-12">
-      {/* Animated background elements */}
-      <div className="absolute inset-0">
-        <div className="absolute top-20 left-20 w-32 h-32 bg-gradient-primary rounded-full opacity-20 animate-float"></div>
-        <div className="absolute bottom-20 right-20 w-24 h-24 bg-gradient-secondary rounded-full opacity-30 animate-float" style={{ animationDelay: "2s" }}></div>
-        <div className="absolute top-1/2 left-10 w-16 h-16 bg-gradient-accent rounded-full opacity-25 animate-float" style={{ animationDelay: "4s" }}></div>
-      </div>
-      
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
-          {/* Profile Image */}
-          <div className="relative mt-2 md:mt-0">
-            <div className="w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden glass-effect p-2 hero-glow animate-pulse-glow mx-auto">
-              <img 
-                src={`/images/profilepic.jpg`} 
-                alt="Milan Chaulagain" 
-                className="w-full h-full object-cover rounded-full"
-              />
-            </div>
-          </div>
-          
-          {/* Hero Content */}
-          <div className="flex-1 text-center lg:text-left max-w-2xl">
-            <h1 className="text-5xl lg:text-7xl font-bold mb-6">
-              <span className="gradient-text">Milan</span>
-              <br />
-              <span className="text-foreground">Chaulagain</span>
-            </h1>
-            
-            <p className="text-xl lg:text-2xl text-muted-foreground mb-6 leading-relaxed">
-              Full-Stack Developer && BSc.CSIT, Nist College
-            </p>
-            
-            <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-              I’m a motivated final-year Computer Science student with a strong foundation in frontend and backend web development. Passionate about building dynamic, user-friendly web applications, I’m eager to apply my skills, contribute to impactful projects, and continue growing as a full-stack web developer in real-world environments.
-            </p>
-            
-            {/* Contact Info */}
-            <div className="flex flex-wrap gap-4 mb-8 justify-center lg:justify-start">
-              <div className="flex items-center gap-2 glass-effect px-4 py-2 rounded-full smooth-transition hover:shadow-glow-primary">
-                <MapPin size={16} className="text-primary" />
-                <span className="text-sm">Kathmandu, Nepal</span>
-              </div>
-              <div className="flex items-center gap-2 glass-effect px-4 py-2 rounded-full smooth-transition hover:shadow-glow-primary">
-                <Phone size={16} className="text-primary" />
-                <span className="text-sm">+977 9861029223</span>
-              </div>
-            </div>
-            
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
-              <Button 
-                size="lg" 
-                className="bg-gradient-primary hover:shadow-glow-primary smooth-transition px-8"
-                onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-              >
-                <Mail className="mr-2" size={20} />
-                Get In Touch
-              </Button>
-              
-              <Button 
-                variant="outline" 
-                size="lg"
-                className="glass-effect hover:shadow-glow-secondary smooth-transition px-8"
-                onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-              >
-                View Projects
-              </Button>
-            </div>
-            
-            {/* Social Links */}
-            <div className="flex gap-4 mt-8 justify-center lg:justify-start">
-              <a 
-                href="https://github.com/MilanChaulagain" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="p-3 glass-effect rounded-full smooth-transition hover:shadow-glow-primary hover:scale-110"
-              >
-                <Github size={24} />
-              </a>
-              <a 
-                href="https://www.linkedin.com/in/milan-chaulagain-b49440248/" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="p-3 glass-effect rounded-full smooth-transition hover:shadow-glow-primary hover:scale-110"
-              >
-                <Linkedin size={24} />
-              </a>
-              <a 
-                href="mailto:mchaulagain57@gmail.com"
-                className="p-3 glass-effect rounded-full smooth-transition hover:shadow-glow-primary hover:scale-110"
-              >
-                <Mail size={24} />
-              </a>
-            </div>
+const Hero = () => (
+  <section
+    id="home"
+    className="relative isolate flex min-h-[92svh] scroll-mt-24 items-center overflow-hidden border-b border-border/60 px-6 pb-16 pt-28 md:px-8 lg:pb-20 lg:pt-32"
+  >
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      <div className="absolute -left-48 top-20 h-[30rem] w-[30rem] rounded-full bg-primary/10 blur-[120px]" />
+      <div className="absolute -right-36 top-1/4 h-96 w-96 rounded-full bg-violet-500/10 blur-[120px]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border)/0.14)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.14)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:linear-gradient(to_bottom,black,transparent_80%)]" />
+    </div>
+
+    <div className="mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
+      <div className="relative z-10 max-w-3xl">
+        <p className="mb-6 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-primary sm:text-xs">
+          <span className="h-px w-8 bg-primary" />
+          {profile.eyebrow}
+        </p>
+
+        <h1 className="text-[clamp(2.7rem,7vw,5.8rem)] font-semibold leading-[1.02] tracking-[-0.055em]">
+          {profile.headline.lead}{" "}
+          <span className="bg-gradient-to-r from-blue-400 via-primary to-violet-400 bg-clip-text text-transparent">
+            {profile.headline.accent}
+          </span>
+        </h1>
+
+        <p className="mt-7 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
+          {profile.introduction}
+        </p>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button asChild size="lg" className="min-h-12 bg-primary px-6 text-primary-foreground hover:bg-primary/90">
+            <a href="#projects">
+              Explore my work <ArrowRight size={17} aria-hidden="true" />
+            </a>
+          </Button>
+          <Button asChild size="lg" variant="outline" className="min-h-12 border-border bg-background/40 px-6">
+            <a href="#contact">Let’s collaborate</a>
+          </Button>
+        </div>
+
+        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+            <MapPin size={15} className="text-primary" aria-hidden="true" />
+            {profile.location}
+          </span>
+          <span className="hidden h-4 w-px bg-border sm:block" aria-hidden="true" />
+          <div className="flex items-center gap-2">
+            <a
+              href={profile.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Milan Chaulagain on GitHub (opens in a new tab)"
+              className="rounded-full border border-border p-2.5 text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Github size={17} aria-hidden="true" />
+            </a>
+            <a
+              href={profile.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Milan Chaulagain on LinkedIn (opens in a new tab)"
+              className="rounded-full border border-border p-2.5 text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Linkedin size={17} aria-hidden="true" />
+            </a>
+            <a
+              href={`mailto:${profile.email}`}
+              aria-label={`Email ${profile.name}`}
+              className="rounded-full border border-border p-2.5 text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Mail size={17} aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>
-    </section>
-  );
-};
+
+      <div className="relative mx-auto w-full max-w-[34rem]">
+        <div
+          aria-hidden="true"
+          className="absolute inset-[8%] rounded-full border border-primary/15"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-[17%] rounded-full border border-dashed border-border/80"
+        />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 520 520"
+          className="absolute inset-0 h-full w-full text-primary/45"
+          fill="none"
+        >
+          <path d="M92 154 188 208 337 103 415 235 321 361 150 377 92 154Z" stroke="currentColor" strokeWidth="1" />
+          <path d="m188 208 133 153M188 208l152 6m-19-111 19 111" stroke="currentColor" strokeWidth="1" />
+          <circle cx="92" cy="154" r="4" fill="currentColor" />
+          <circle cx="188" cy="208" r="5" fill="currentColor" />
+          <circle cx="337" cy="103" r="4" fill="currentColor" />
+          <circle cx="415" cy="235" r="5" fill="currentColor" />
+          <circle cx="321" cy="361" r="4" fill="currentColor" />
+          <circle cx="150" cy="377" r="4" fill="currentColor" />
+        </svg>
+
+        <div className="relative aspect-square">
+          <div className="absolute inset-[22%] overflow-hidden rounded-full border border-white/10 bg-card p-2 shadow-[0_0_80px_-28px_hsl(var(--primary)/0.55)]">
+            <div className="relative h-full w-full rounded-full">
+              <img
+                src="/images/profilepic.jpg"
+                alt={profile.name}
+                className="h-full w-full rounded-full object-cover"
+              />
+              <div className="absolute inset-0 rounded-full bg-gradient-to-t from-background/45 via-transparent to-transparent" />
+            </div>
+          </div>
+
+          <div className="absolute left-[3%] top-[29%] rounded-lg border border-border/80 bg-background/90 px-3 py-2 shadow-xl backdrop-blur">
+            <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">Explore</p>
+            <p className="mt-1 text-xs font-medium">Backend systems</p>
+          </div>
+          <div className="absolute right-[1%] top-[23%] rounded-lg border border-border/80 bg-background/90 px-3 py-2 shadow-xl backdrop-blur">
+            <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">Study</p>
+            <p className="mt-1 text-xs font-medium">AI + data</p>
+          </div>
+          <div className="absolute bottom-[17%] right-[8%] rounded-lg border border-border/80 bg-background/90 px-3 py-2 shadow-xl backdrop-blur">
+            <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-muted-foreground">Build</p>
+            <p className="mt-1 text-xs font-medium">Useful software</p>
+          </div>
+        </div>
+        <p className="mt-1 text-center font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+          Curiosity → experiments → useful systems
+        </p>
+      </div>
+    </div>
+
+    <a
+      href="#about"
+      aria-label="Scroll to about Milan"
+      className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 rounded-full border border-border p-2 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:block"
+    >
+      <ArrowDown size={16} aria-hidden="true" />
+    </a>
+  </section>
+);
 
 export default Hero;

@@ -1,161 +1,173 @@
-import { Card } from "@/components/ui/card";
+import { useState } from "react";
+import { ArrowUpRight, BookOpen, Code2, Compass, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, Github, Code, Database, Globe } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle
+} from "@/components/ui/dialog";
+import { projects } from "@/data/portfolio";
+
+const projectIcons = {
+  "yatra-nepal": Compass,
+  "learning-management-system": BookOpen
+};
 
 const Projects = () => {
-  const projects = [
-    
-    {
-      title: "Yatra Nepal - Tourist Platform",
-      description: "Full-Stack Web Application (MERN Stack, Google Maps API, REST API) - Designed and developed a tourism platform enabling users to explore tourist destinations, check hotels, and make reservations in Nepal.",
-      technologies: ["MERN Stack", "Google Maps API", "REST API", "ReactJS", "Node.js", "Express.js", "MongoDB"],
-      features: [
-        "Built with MERN stack ensuring scalability and fast performance",
-        "Integrated Google Maps API to help users view maps with location details, directions, and nearby attractions",
-        "Implemented user authentication, reviews, and ratings to enhance engagement and trust",
-        "Developed admin dashboard for content management (places, reservations) and user engagement",
-        "Optimized APIs for faster data retrieval and mobile-friendly UI for cross-device compatibility"
-      ],
-      icon: <Globe className="text-primary" size={24} />,
-      gradient: "bg-gradient-secondary"
-    },
-    {
-      title: "Learning Management System (LMS)",
-      description: "Developed a fully functional learning management system that allows students and instructors to interact with a clean, responsive interface. Key features include user authentication, course management, lesson modules, and dashboard interface.",
-      technologies: ["ReactJS",  "Express", "TailwindCSS", "MongoDB"],
-      features: [
-        "User Authentication: Implemented login/signup for students and instructors using Clerk",
-        "Course Management: Instructors can create, update, and delete courses, while students can browse and enroll",
-        "Lesson Module: Built dynamic routing to display course content, videos & downloadable resources",
-        "Dashboard Interface: Custom dashboards for students and instructors to track and manage courses"
-      ],
-      icon: <Code className="text-primary" size={24} />,
-      gradient: "bg-gradient-primary"
-    },
-  ];
+  const [selectedProjectSlug, setSelectedProjectSlug] = useState<string | null>(null);
+  const selectedProject = projects.find((project) => project.slug === selectedProjectSlug);
 
   return (
-    <section id="projects" className="py-20 px-6 bg-secondary/10">
-      <div className="container mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl lg:text-5xl font-bold mb-4">
-            Featured <span className="gradient-text">Projects</span>
-          </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Showcasing my development journey through real-world applications
+    <section id="projects" className="scroll-mt-24 px-6 py-24 md:px-8 lg:py-32">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-12 grid gap-6 md:grid-cols-[1fr_0.7fr] md:items-end">
+          <div>
+            <p className="mb-4 font-mono text-xs uppercase tracking-[0.24em] text-primary">
+              03 / Selected work
+            </p>
+            <h2 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+              Built to solve real problems.
+            </h2>
+          </div>
+          <p className="max-w-lg leading-7 text-muted-foreground md:justify-self-end">
+            A couple of projects that show how I approach product ideas, implementation, and
+            full-stack development.
           </p>
         </div>
 
-        <div className="space-y-12">
-          {projects.map((project, index) => (
-            <Card 
-              key={index}
-              className="p-8 glass-effect border-border/50 smooth-transition hover:shadow-glow-primary"
-            >
-              <div className={`flex flex-col lg:flex-row gap-8 ${index % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}>
-                {/* Project Info */}
-                <div className="flex-1 space-y-6">
-                  <div className="flex items-center gap-4">
-                    <div className={`p-3 rounded-full ${project.gradient} shadow-glow-primary`}>
-                      {project.icon}
+        <div className="grid gap-5 lg:grid-cols-2">
+          {projects.map((project, index) => {
+            const Icon = projectIcons[project.slug];
+
+            return (
+              <article
+                key={project.slug}
+                className="flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card/60 transition-colors hover:border-primary/40"
+              >
+                <div className="relative min-h-48 overflow-hidden border-b border-border/60 bg-[radial-gradient(ellipse_at_80%_0%,hsl(var(--primary)/0.14),transparent_58%)] p-6 sm:p-8">
+                  <div className="flex items-start justify-between gap-4">
+                    <span className="font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
+                      Project file / 0{index + 1}
+                    </span>
+                    <Icon size={20} className="text-primary" aria-hidden="true" />
+                  </div>
+                  <div className="mt-10 flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                      <p className="font-mono text-xs text-primary">{project.category}</p>
+                      <h3 className="mt-2 text-2xl font-semibold tracking-tight">{project.title}</h3>
                     </div>
-                    <h3 className="text-2xl lg:text-3xl font-bold">{project.title}</h3>
-                  </div>
-                  
-                  <p className="text-muted-foreground text-lg leading-relaxed">
-                    {project.description}
-                  </p>
-
-                  {/* Technologies */}
-                  <div>
-                    <h4 className="text-lg font-semibold mb-3 flex items-center gap-2">
-                      <Database size={20} className="text-primary" />
-                      Technologies Used
-                    </h4>
-                    <div className="flex flex-wrap gap-2">
-                      {project.technologies.map((tech, techIndex) => (
-                        <span 
-                          key={techIndex}
-                          className="px-3 py-1 bg-primary/20 text-primary rounded-full text-sm font-medium"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Key Features */}
-                  <div>
-                    <h4 className="text-lg font-semibold mb-3">Key Features</h4>
-                    <ul className="space-y-2">
-                      {project.features.map((feature, featureIndex) => (
-                        <li 
-                          key={featureIndex}
-                          className="flex items-start gap-3 text-muted-foreground"
-                        >
-                          <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0"></div>
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="flex gap-4 pt-4">
-                    <Button 
-                      className="bg-gradient-primary hover:shadow-glow-primary smooth-transition"
-                      onClick={() => window.open('https://github.com/MilanChaulagain', '_blank')}
-                    >
-                      <Github className="mr-2" size={20} />
-                      View Code
-                    </Button>
-                    <Button 
-                      variant="outline"
-                      className="glass-effect hover:shadow-glow-secondary smooth-transition"
-                    >
-                      <ExternalLink className="mr-2" size={20} />
-                      Live Demo
-                    </Button>
+                    <Code2 size={36} className="text-foreground/15" aria-hidden="true" />
                   </div>
                 </div>
 
-                {/* Project Visual */}
-                <div className="lg:w-96 flex items-center justify-center">
-                  <div className={`w-full h-64 lg:h-80 rounded-lg ${project.gradient} p-1 shadow-glow-primary animate-float`} style={{ animationDelay: `${index * 2}s` }}>
-                    <div className="w-full h-full bg-card rounded-lg flex items-center justify-center">
-                      <div className="text-center p-8">
-                        <div className="text-6xl mb-4">
-                          {project.icon}
-                        </div>
-                        <h4 className="text-lg font-semibold">{project.title}</h4>
-                        <p className="text-sm text-muted-foreground mt-2">
-                          {project.technologies.slice(0, 3).join(' • ')}
-                        </p>
-                      </div>
-                    </div>
+                <div className="flex flex-1 flex-col p-6 sm:p-8">
+                  <p className="leading-7 text-muted-foreground">{project.description}</p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {project.technologies.map((technology) => (
+                      <li
+                        key={technology}
+                        className="rounded-full border border-border px-3 py-1 text-xs text-foreground/75"
+                      >
+                        {technology}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-auto flex flex-wrap gap-3 pt-8">
+                    <Button
+                      type="button"
+                      className="bg-primary text-primary-foreground hover:bg-primary/90"
+                      onClick={() => setSelectedProjectSlug(project.slug)}
+                    >
+                      Project overview <ArrowUpRight size={16} aria-hidden="true" />
+                    </Button>
+                    <Button asChild variant="outline" className="border-border bg-transparent">
+                      <a href={project.repository} target="_blank" rel="noopener noreferrer">
+                        <Github size={16} aria-hidden="true" />
+                        Source code
+                      </a>
+                    </Button>
                   </div>
                 </div>
-              </div>
-            </Card>
-          ))}
+              </article>
+            );
+          })}
         </div>
 
-        {/* More Projects CTA */}
-        <div className="text-center mt-16">
-          <p className="text-muted-foreground mb-6">
-            Want to see more of my work?
+        <div className="mt-10 flex flex-col gap-4 rounded-xl border border-border/70 bg-card/30 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
+            Live demos and deeper case studies aren’t linked until a verified destination or
+            write-up is available.
           </p>
-          <Button 
-            size="lg"
-            variant="outline"
-            className="glass-effect hover:shadow-glow-primary smooth-transition px-8"
-            onClick={() => window.open('https://github.com/MilanChaulagain', '_blank')}
+          <a
+            href="https://github.com/MilanChaulagain"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-2 text-sm font-medium hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <Github className="mr-2" size={20} />
-            Visit My GitHub
-          </Button>
+            More on GitHub <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
         </div>
       </div>
+
+      <Dialog
+        open={selectedProject !== undefined}
+        onOpenChange={(open) => {
+          if (!open) setSelectedProjectSlug(null);
+        }}
+      >
+        {selectedProject && (
+          <DialogContent className="max-h-[85vh] overflow-y-auto border-border bg-background sm:max-w-2xl">
+            <DialogHeader className="pr-8">
+              <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">
+                {selectedProject.category}
+              </p>
+              <DialogTitle className="pt-2 text-2xl">{selectedProject.title}</DialogTitle>
+              <DialogDescription className="pt-2 leading-6">
+                {selectedProject.description}
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-sm font-semibold">Project scope</h3>
+                <ul className="mt-3 space-y-2 text-sm leading-6 text-muted-foreground">
+                  {selectedProject.features.map((feature) => (
+                    <li key={feature} className="flex gap-3">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-sm font-semibold">Technology</h3>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {selectedProject.technologies.map((technology) => (
+                    <li key={technology} className="rounded-full bg-secondary px-3 py-1 text-xs">
+                      {technology}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <p className="text-sm text-muted-foreground">
+                A detailed architecture and lessons-learned case study has not been published yet.
+              </p>
+
+              <Button asChild variant="outline">
+                <a href={selectedProject.repository} target="_blank" rel="noopener noreferrer">
+                  <Github size={16} aria-hidden="true" />
+                  Open verified repository
+                </a>
+              </Button>
+            </div>
+          </DialogContent>
+        )}
+      </Dialog>
     </section>
   );
 };

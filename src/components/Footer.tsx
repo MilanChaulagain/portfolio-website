@@ -1,98 +1,92 @@
-import { Github, Linkedin, Mail, Heart } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
+import { profile } from "@/data/portfolio";
+
+const footerLinks = [
+  { label: "About", href: "#about" },
+  { label: "Expertise", href: "#expertise" },
+  { label: "Projects", href: "#projects" },
+  { label: "Knowledge Hub", href: "/docs/backend" },
+  { label: "Lab", href: "#lab" },
+  { label: "Insights", href: "#insights" },
+  { label: "Contact", href: "#contact" }
+];
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
-  const socialLinks = [
-    {
-      icon: <Github size={20} />,
-      href: "https://github.com/MilanChaulagain",
-      label: "GitHub"
-    },
-    {
-      icon: <Linkedin size={20} />,
-      href: "https://www.linkedin.com/in/milan-chaulagain-b48460245/",
-      label: "LinkedIn"
-    },
-    {
-      icon: <Mail size={20} />,
-      href: "mailto:mchaulagain57@gmail.com",
-      label: "Email"
-    }
-  ];
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const location = useLocation();
 
   return (
-    <footer className="bg-secondary/20 border-t border-border/50">
-      <div className="container mx-auto px-6 py-12">
-        <div className="flex flex-col items-center space-y-8">
-          {/* Logo/Name */}
-          <button 
-            onClick={scrollToTop}
-            className="text-2xl font-bold gradient-text hover:scale-105 smooth-transition"
+    <footer className="border-t border-border/70 bg-card/30 px-6 py-10 md:px-8">
+    <div className="mx-auto max-w-7xl">
+      <div className="grid gap-10 md:grid-cols-[1fr_auto] md:items-start">
+        <div>
+          <a
+            href={location.pathname === "/" ? "#home" : "/#home"}
+            className="text-lg font-semibold tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            Milan Chaulagain
-          </button>
+            Milan <span className="text-primary">Chaulagain</span>
+          </a>
+          <p className="mt-3 max-w-md text-sm leading-6 text-muted-foreground">
+            Exploring software engineering, AI, and data systems—one thoughtful build at a time.
+          </p>
+        </div>
 
-          {/* Social Links */}
-          <div className="flex space-x-6">
-            {socialLinks.map((link) => (
+        <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 gap-y-3 md:justify-end">
+          {footerLinks.map((link) => (
+            link.href === "/docs/backend" ? (
+              <Link
+                key={link.href}
+                to="/docs/backend"
+                aria-current={location.pathname.startsWith("/docs") ? "page" : undefined}
+                className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {link.label}
+              </Link>
+            ) : (
               <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 glass-effect rounded-full smooth-transition hover:shadow-glow-primary hover:scale-110"
-                aria-label={link.label}
+                key={link.href}
+                href={location.pathname === "/" ? link.href : `/${link.href}`}
+                className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                {link.icon}
+                {link.label}
               </a>
-            ))}
-          </div>
+            )
+          ))}
+        </nav>
+      </div>
 
-          {/* Contact Info */}
-          <div className="text-center space-y-2">
-            <p className="text-muted-foreground">
-              <a 
-                href="mailto:mchaulagain57@gmail.com" 
-                className="hover:text-primary smooth-transition"
-              >
-                mchaulagain57@gmail.com
-              </a>
-            </p>
-            <p className="text-muted-foreground">
-              <a 
-                href="tel:+9779861029223" 
-                className="hover:text-primary smooth-transition"
-              >
-                +977 9861029223
-              </a>
-            </p>
-            <p className="text-sm text-muted-foreground">Kathmandu, Nepal</p>
-          </div>
-
-          {/* Divider */}
-          <div className="w-full h-px bg-gradient-primary opacity-30"></div>
-
-          {/* Copyright */}
-          <div className="text-center space-y-2">
-            <p className="text-xs text-muted-foreground">
-              © {currentYear} Milan Chaulagain. All rights reserved.
-            </p>
-          </div>
-
-          {/* Back to Top */}
-          <button
-            onClick={scrollToTop}
-            className="px-6 py-2 glass-effect rounded-full text-sm hover:shadow-glow-primary smooth-transition hover:scale-105"
+      <div className="mt-10 flex flex-col gap-5 border-t border-border/70 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-xs text-muted-foreground">
+          © {new Date().getFullYear()} {profile.name}. Built with curiosity.
+        </p>
+        <div className="flex flex-wrap items-center gap-4">
+          <a
+            href={profile.links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile (opens in a new tab)"
+            className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            Back to Top ↑
-          </button>
+            <Github size={15} aria-hidden="true" /> GitHub <ArrowUpRight size={12} aria-hidden="true" />
+          </a>
+          <a
+            href={profile.links.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile (opens in a new tab)"
+            className="inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Linkedin size={15} aria-hidden="true" /> LinkedIn <ArrowUpRight size={12} aria-hidden="true" />
+          </a>
+          <a
+            href={`mailto:${profile.email}`}
+            className="text-xs text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {profile.email}
+          </a>
         </div>
       </div>
+    </div>
     </footer>
   );
 };

@@ -2,121 +2,139 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
+    color-scheme: dark;
 
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
+    --background: 225 20% 5%;
+    --foreground: 213 30% 95%;
 
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
+    --card: 225 18% 8%;
+    --card-foreground: 213 30% 95%;
+    --popover: 225 18% 8%;
+    --popover-foreground: 213 30% 95%;
 
-    --primary: 263 70% 50%;
-    --primary-foreground: 0 0% 98%;
+    --primary: 213 90% 60%;
+    --primary-foreground: 225 30% 7%;
+    --secondary: 225 15% 12%;
+    --secondary-foreground: 213 30% 95%;
+    --muted: 225 15% 11%;
+    --muted-foreground: 216 14% 66%;
+    --accent: 263 70% 66%;
+    --accent-foreground: 225 30% 7%;
 
-    --secondary: 240 5% 6%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 240 5% 6%;
-    --muted-foreground: 240 5% 64.9%;
-
-    --accent: 263 70% 50%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 54%;
     --destructive-foreground: 0 0% 98%;
-
-    --border: 240 5% 11%;
-    --input: 240 5% 11%;
-    --ring: 263 70% 50%;
-
+    --border: 220 16% 18%;
+    --input: 220 16% 18%;
+    --ring: 213 90% 60%;
     --radius: 0.75rem;
 
-    /* Custom Portfolio Colors */
-    --gradient-primary: linear-gradient(135deg, hsl(263, 70%, 50%), hsl(220, 70%, 50%));
-    --gradient-secondary: linear-gradient(135deg, hsl(220, 70%, 50%), hsl(280, 70%, 50%));
-    --gradient-accent: linear-gradient(135deg, hsl(280, 70%, 50%), hsl(263, 70%, 50%));
-    
-    --hero-bg: linear-gradient(135deg, hsl(240, 10%, 3.9%) 0%, hsl(240, 8%, 6%) 50%, hsl(240, 10%, 3.9%) 100%);
-    --card-gradient: linear-gradient(135deg, hsl(240, 5%, 6%) 0%, hsl(240, 8%, 8%) 100%);
-    
-    --glow-primary: 0 0 40px hsl(263, 70%, 50% / 0.3);
-    --glow-secondary: 0 0 60px hsl(220, 70%, 50% / 0.2);
-    
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-bounce: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --gradient-primary: linear-gradient(135deg, hsl(213 90% 60%), hsl(263 70% 66%));
+    --gradient-secondary: linear-gradient(135deg, hsl(213 72% 45%), hsl(263 58% 55%));
+    --gradient-accent: linear-gradient(135deg, hsl(263 70% 66%), hsl(213 90% 60%));
+    --hero-bg: radial-gradient(ellipse at 70% 15%, hsl(213 50% 12%), hsl(225 20% 5%) 58%);
+    --card-gradient: linear-gradient(145deg, hsl(225 18% 9%), hsl(225 18% 7%));
+    --glow-primary: 0 0 44px hsl(213 90% 60% / 0.16);
+    --glow-secondary: 0 0 48px hsl(263 70% 66% / 0.14);
 
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 225 18% 8%;
+    --sidebar-foreground: 213 30% 95%;
+    --sidebar-primary: 213 90% 60%;
+    --sidebar-primary-foreground: 225 30% 7%;
+    --sidebar-accent: 225 15% 12%;
+    --sidebar-accent-foreground: 213 30% 95%;
+    --sidebar-border: 220 16% 18%;
+    --sidebar-ring: 213 90% 60%;
   }
 
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
+  :root.docs-theme {
+    color-scheme: light;
 
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
+    --background: 42 44% 95%;
+    --foreground: 25 20% 19%;
+    --card: 42 38% 98%;
+    --card-foreground: 25 20% 19%;
+    --popover: 42 38% 98%;
+    --popover-foreground: 25 20% 19%;
+    --primary: 18 43% 38%;
+    --primary-foreground: 42 44% 97%;
+    --secondary: 38 25% 89%;
+    --secondary-foreground: 25 20% 19%;
+    --muted: 39 25% 90%;
+    --muted-foreground: 26 11% 42%;
+    --accent: 35 35% 86%;
+    --accent-foreground: 25 20% 19%;
+    --border: 34 20% 81%;
+    --input: 34 20% 81%;
+    --ring: 18 43% 38%;
 
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
+    --gradient-primary: linear-gradient(135deg, hsl(18 43% 38%), hsl(28 43% 42%));
+    --gradient-secondary: linear-gradient(135deg, hsl(18 38% 35%), hsl(28 38% 39%));
+    --gradient-accent: linear-gradient(135deg, hsl(28 43% 42%), hsl(18 43% 38%));
+    --hero-bg: linear-gradient(135deg, hsl(42 44% 95%), hsl(39 36% 91%));
+    --card-gradient: linear-gradient(145deg, hsl(42 38% 98%), hsl(42 32% 95%));
+    --glow-primary: none;
+    --glow-secondary: none;
 
-    --primary: 263 70% 50%;
-    --primary-foreground: 0 0% 98%;
-
-    --secondary: 240 5% 6%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 240 5% 6%;
-    --muted-foreground: 240 5% 64.9%;
-
-    --accent: 263 70% 50%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 240 5% 11%;
-    --input: 240 5% 11%;
-    --ring: 263 70% 50%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-background: 42 38% 98%;
+    --sidebar-foreground: 25 20% 19%;
+    --sidebar-primary: 18 43% 38%;
+    --sidebar-primary-foreground: 42 44% 97%;
+    --sidebar-accent: 38 25% 89%;
+    --sidebar-accent-foreground: 25 20% 19%;
+    --sidebar-border: 34 20% 81%;
+    --sidebar-ring: 18 43% 38%;
   }
-}
 
-@layer base {
+  .docs-theme body {
+    background-image:
+      radial-gradient(ellipse at 16% 14%, hsl(35 54% 88% / 0.62) 0%, transparent 42%),
+      radial-gradient(ellipse at 86% 28%, hsl(24 42% 89% / 0.48) 0%, transparent 36%),
+      linear-gradient(130deg, hsl(var(--background)), hsl(38 42% 92%), hsl(var(--background)));
+    background-attachment: fixed;
+    background-size: 100% 100%, 100% 100%, 180% 180%;
+    animation: knowledge-hub-wash 35s ease-in-out infinite alternate;
+  }
+
+  @keyframes knowledge-hub-wash {
+    from {
+      background-position: 0% 0%, 100% 0%, 0% 50%;
+    }
+
+    to {
+      background-position: 0% 0%, 100% 0%, 100% 50%;
+    }
+  }
+
   * {
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
   }
 
+  body {
+    @apply bg-background text-foreground;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.28);
+    color: hsl(var(--foreground));
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
   .gradient-text {
     background: var(--gradient-primary);
     -webkit-background-clip: text;
@@ -125,9 +143,10 @@ All colors MUST be HSL.
   }
 
   .glass-effect {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: hsl(var(--background) / 0.78);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border) / 0.8);
   }
 
   .hero-glow {
@@ -135,10 +154,26 @@ All colors MUST be HSL.
   }
 
   .smooth-transition {
-    transition: var(--transition-smooth);
+    transition: all 0.25s ease;
   }
 
   .bounce-transition {
-    transition: var(--transition-bounce);
+    transition: all 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .docs-theme body {
+    animation: none;
+    background-position: center;
   }
 }

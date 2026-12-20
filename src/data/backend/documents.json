@@ -1,0 +1,139 @@
+[
+  {
+    "categoryId": "foundations",
+    "topics": [
+      "Introduction to Backend Engineering",
+      "How the Web Works",
+      "Client–Server Architecture",
+      "HTTP and HTTPS",
+      "DNS and Domain Names",
+      "Request–Response Lifecycle",
+      "REST API Fundamentals",
+      "JSON and Data Serialization",
+      "Cookies and Sessions",
+      "Authentication vs Authorization"
+    ]
+  },
+  {
+    "categoryId": "python",
+    "topics": [
+      "Python Fundamentals",
+      "Data Types and Data Structures",
+      "Functions and Modules",
+      "Object-Oriented Programming",
+      "Decorators and Generators",
+      "Exception Handling",
+      "File Handling",
+      "Virtual Environments and pip",
+      "Asynchronous Python",
+      "Python Project Structure"
+    ]
+  },
+  {
+    "categoryId": "django",
+    "topics": [
+      "Introduction to Django",
+      "Django Project Architecture",
+      "Apps and Project Structure",
+      "URL Routing",
+      "Views and Request Handling",
+      "Templates and Template Inheritance",
+      "Models and Migrations",
+      "Django ORM",
+      "QuerySets and Query Optimization",
+      "Forms and ModelForms",
+      "Middleware",
+      "Signals",
+      "Django Authentication System",
+      "Permissions and Groups",
+      "Django Settings and Configuration"
+    ]
+  },
+  {
+    "categoryId": "django-rest-framework",
+    "topics": [
+      "Introduction to DRF",
+      "Serializers",
+      "APIView and Generic Views",
+      "ViewSets and Routers",
+      "Request and Response",
+      "Authentication in DRF",
+      "Permissions and Throttling",
+      "Filtering and Pagination",
+      "API Versioning",
+      "Nested Serializers",
+      "File Uploads",
+      "API Documentation with OpenAPI",
+      "Testing REST APIs"
+    ]
+  },
+  {
+    "categoryId": "database",
+    "topics": [
+      "Database Fundamentals",
+      "Relational Database Design",
+      "Primary and Foreign Keys",
+      "Database Normalization",
+      "SQL Fundamentals",
+      "Joins and Subqueries",
+      "PostgreSQL Architecture",
+      "Indexes and Query Plans",
+      "Transactions and ACID",
+      "Isolation Levels",
+      "Constraints",
+      "Database Connection Pooling",
+      "N+1 Query Problem"
+    ]
+  },
+  {
+    "categoryId": "architecture",
+    "topics": [
+      "Monolithic Architecture",
+      "Layered Architecture",
+      "MVC and MVT",
+      "Service Layer Pattern",
+      "Repository Pattern",
+      "Dependency Injection",
+      "Caching Strategies",
+      "Redis Fundamentals",
+      "Background Jobs",
+      "Celery and Task Queues",
+      "WebSockets",
+      "Rate Limiting",
+      "Logging and Monitoring",
+      "Error Handling"
+    ]
+  },
+  {
+    "categoryId": "security-deployment",
+    "topics": [
+      "OWASP Top 10 Overview",
+      "SQL Injection",
+      "Cross-Site Scripting",
+      "CSRF Protection",
+      "CORS",
+      "Secure Authentication",
+      "Environment Variables and Secrets",
+      "Docker Fundamentals",
+      "CI/CD Fundamentals",
+      "Nginx and Gunicorn",
+      "Cloud Deployment",
+      "Production Monitoring"
+    ]
+  },
+  {
+    "categoryId": "advanced",
+    "topics": [
+      "System Design Fundamentals",
+      "Scalability and Availability",
+      "Load Balancing",
+      "Microservices Architecture",
+      "Message Queues",
+      "Event-Driven Architecture",
+      "Distributed Systems Fundamentals",
+      "API Gateway",
+      "Observability",
+      "Performance Optimization"
+    ]
+  }
+]
