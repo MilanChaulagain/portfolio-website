@@ -1,0 +1,433 @@
+
+/* ==========================================
+   ABOUT SECTION
+========================================== */
+
+.about-section {
+  background: hsl(var(--background));
+  isolation: isolate;
+}
+
+.about-container {
+  width: 100%;
+}
+
+/* Very subtle background detail */
+
+.about-section::before {
+  position: absolute;
+  top: 8%;
+  right: -15rem;
+  width: 32rem;
+  height: 32rem;
+  border-radius: 50%;
+  background: hsl(var(--primary) / 0.035);
+  filter: blur(110px);
+  pointer-events: none;
+  content: "";
+}
+
+/* ==========================================
+   SECTION HEADER
+========================================== */
+
+.about-header {
+  align-items: end;
+}
+
+.about-eyebrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+
+  margin-bottom: 25px;
+
+  color: hsl(var(--muted-foreground));
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+}
+
+.about-eyebrow-line {
+  width: 23px;
+  height: 1px;
+  background: hsl(var(--primary));
+}
+
+.about-section-number {
+  margin-left: auto;
+  color: hsl(var(--muted-foreground) / 0.65);
+}
+
+.about-heading {
+  max-width: 620px;
+
+  font-size: clamp(2.1rem, 4.5vw, 3.8rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+
+  color: hsl(var(--foreground));
+}
+
+.about-heading span {
+  color: hsl(var(--muted-foreground));
+}
+
+/* ==========================================
+   INTRODUCTION
+========================================== */
+
+.about-introduction {
+  max-width: 530px;
+  padding-bottom: 4px;
+}
+
+.about-introduction > p {
+  color: hsl(var(--muted-foreground));
+  font-size: 16px;
+  line-height: 1.95;
+}
+
+/* Journey link */
+
+.about-journey-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+
+  margin-top: 25px;
+
+  color: hsl(var(--foreground));
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+
+  transition: color 220ms ease;
+}
+
+.about-journey-link:hover {
+  color: hsl(var(--primary));
+}
+
+.about-journey-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+
+  border: 1px solid hsl(var(--border));
+  border-radius: 50%;
+
+  transition:
+    transform 250ms ease,
+    background 250ms ease,
+    border-color 250ms ease;
+}
+
+.about-journey-link:hover .about-journey-icon {
+  transform: translate(2px, 2px);
+  border-color: hsl(var(--primary) / 0.4);
+  background: hsl(var(--primary) / 0.08);
+}
+
+/* ==========================================
+   INFORMATION GRID
+========================================== */
+
+.about-content {
+  margin-top: 75px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* ==========================================
+   INDIVIDUAL CARD
+========================================== */
+
+.about-card {
+  position: relative;
+  display: flex;
+  min-height: 225px;
+  flex-direction: column;
+  justify-content: space-between;
+
+  overflow: hidden;
+  padding: 25px;
+
+  border: 1px solid hsl(var(--border));
+  border-radius: 13px;
+
+  background: hsl(var(--card) / 0.38);
+
+  transition:
+    transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 280ms ease,
+    background 280ms ease;
+}
+
+/* Minimal top accent */
+
+.about-card::before {
+  position: absolute;
+  top: 0;
+  left: 25px;
+
+  width: 0;
+  height: 2px;
+
+  background: hsl(var(--primary));
+
+  content: "";
+  transition: width 350ms ease;
+}
+
+.about-card:hover {
+  transform: translateY(-5px);
+  border-color: hsl(var(--primary) / 0.35);
+  background: hsl(var(--card) / 0.8);
+}
+
+.about-card:hover::before {
+  width: 42px;
+}
+
+/* Card header */
+
+.about-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.about-card-number {
+  color: hsl(var(--muted-foreground) / 0.8);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.about-card-category {
+  color: hsl(var(--muted-foreground));
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+
+.about-card-icon {
+  display: grid;
+  width: 37px;
+  height: 37px;
+  margin-left: auto;
+  place-items: center;
+
+  border: 1px solid hsl(var(--border));
+  border-radius: 9px;
+
+  background: hsl(var(--background) / 0.6);
+  color: hsl(var(--muted-foreground));
+
+  transition:
+    color 250ms ease,
+    border-color 250ms ease,
+    background 250ms ease;
+}
+
+.about-card:hover .about-card-icon {
+  color: hsl(var(--primary));
+  border-color: hsl(var(--primary) / 0.25);
+  background: hsl(var(--primary) / 0.07);
+}
+
+/* Card content */
+
+.about-card-body {
+  margin-top: 28px;
+}
+
+.about-card-body h3 {
+  color: hsl(var(--foreground));
+  font-size: 17px;
+  font-weight: 550;
+  letter-spacing: -0.025em;
+}
+
+.about-card-body p {
+  max-width: 390px;
+  margin-top: 10px;
+
+  color: hsl(var(--muted-foreground));
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Card footer */
+
+.about-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-top: 25px;
+
+  color: hsl(var(--muted-foreground) / 0.75);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.about-card-indicator,
+.about-principles-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: hsl(var(--primary) / 0.7);
+}
+
+.about-card-arrow {
+  margin-left: auto;
+  opacity: 0;
+  transform: translate(-4px, 4px);
+
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease,
+    color 250ms ease;
+}
+
+.about-card:hover .about-card-arrow {
+  opacity: 1;
+  color: hsl(var(--primary));
+  transform: translate(0, 0);
+}
+
+/* ==========================================
+   WORKING PRINCIPLES
+========================================== */
+
+.about-principles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+
+  margin-top: 35px;
+  padding-top: 23px;
+
+  border-top: 1px solid hsl(var(--border));
+}
+
+.about-principles-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  color: hsl(var(--muted-foreground));
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.about-principles > p {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  color: hsl(var(--foreground) / 0.8);
+  font-size: 12px;
+}
+
+.about-principles > p span {
+  color: hsl(var(--primary));
+}
+
+/* ==========================================
+   SCROLL REVEAL ANIMATION
+========================================== */
+
+.about-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+
+  transition:
+    opacity 650ms ease,
+    transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.about-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 767px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-content {
+    margin-top: 48px;
+  }
+
+  .about-card {
+    min-height: 205px;
+    padding: 22px;
+  }
+
+  .about-card-arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  .about-principles {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .about-section-number {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .about-eyebrow {
+    font-size: 9px;
+  }
+
+  .about-heading {
+    font-size: 2.25rem;
+  }
+
+  .about-card {
+    min-height: 195px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-reveal,
+  .about-card,
+  .about-card *,
+  .about-journey-link,
+  .about-journey-icon {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+}

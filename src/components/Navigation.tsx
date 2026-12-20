@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Facebook, Github, Linkedin, Menu, X, Youtube } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { profile } from "@/data/portfolio";
@@ -7,10 +7,16 @@ import { profile } from "@/data/portfolio";
 const navItems = [
   { name: "Home", id: "home" },
   { name: "About", id: "about" },
-  { name: "Expertise", id: "expertise" },
   { name: "Projects", id: "projects" },
-  { name: "Lab", id: "lab" },
+  { name: "Insights", id: "insights" },
   { name: "Contact", id: "contact" }
+];
+
+const socialLinks = [
+  { name: "YouTube", href: profile.links.youtube, icon: Youtube },
+  { name: "LinkedIn", href: profile.links.linkedin, icon: Linkedin },
+  { name: "GitHub", href: profile.links.github, icon: Github },
+  { name: "Facebook", href: profile.links.facebook, icon: Facebook }
 ];
 
 const Navigation = () => {
@@ -71,15 +77,14 @@ const Navigation = () => {
           <a
             href={sectionHref("home")}
             onClick={closeMenu}
-            className="group flex min-w-0 items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="group flex min-w-0 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-primary/10 font-mono text-sm font-semibold text-primary">
-              MC
-            </span>
             <span className="min-w-0">
-              <span className="block truncate text-sm font-semibold tracking-tight">{profile.name}</span>
-              <span className="hidden font-mono text-[9px] uppercase tracking-[0.16em] text-muted-foreground sm:block">
-                Software · AI · Data
+              <span className="block truncate text-sm font-semibold uppercase tracking-[0.14em] sm:text-lg">
+                {profile.name}
+              </span>
+              <span className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground sm:block">
+                Software · AI · Data systems
               </span>
             </span>
           </a>
@@ -87,7 +92,7 @@ const Navigation = () => {
           <ul className="hidden list-none items-center gap-1 p-0 lg:flex">
             {navItems.map((item) => {
               const isActive = isDocsPage ? item.id === "docs" : activeSection === item.id;
-              const className = `rounded-md px-3 py-2 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              const className = `rounded-md px-2.5 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
               }`;
 
@@ -113,11 +118,21 @@ const Navigation = () => {
             })}
           </ul>
 
-          <div className="hidden lg:block">
-            <Button asChild size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
-              <a href={`mailto:${profile.email}`}>Let’s connect</a>
-            </Button>
-          </div>
+          <ul aria-label="Social profiles" className="hidden list-none items-center gap-1 p-0 lg:flex">
+            {socialLinks.map(({ name, href, icon: Icon }) => (
+              <li key={name}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${name} (opens in a new tab)`}
+                  className="flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <Icon size={20} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
 
           <Button
             type="button"
@@ -137,7 +152,7 @@ const Navigation = () => {
           <div className="grid gap-1">
             {navItems.map((item) => {
               const isActive = isDocsPage ? item.id === "docs" : activeSection === item.id;
-              const className = `rounded-md px-3 py-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              const className = `rounded-md px-3 py-3 text-base transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 isActive ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-card hover:text-foreground"
               }`;
 
@@ -166,11 +181,21 @@ const Navigation = () => {
               );
             })}
           </div>
-          <Button asChild className="mt-3 w-full bg-primary text-primary-foreground hover:bg-primary/90">
-            <a href={`mailto:${profile.email}`} onClick={closeMenu}>
-              Let’s connect
-            </a>
-          </Button>
+          <ul aria-label="Social profiles" className="mt-5 flex list-none items-center gap-2 border-t border-border/70 pt-4 lg:hidden">
+            {socialLinks.map(({ name, href, icon: Icon }) => (
+              <li key={name}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${name} (opens in a new tab)`}
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-border/70 text-muted-foreground transition-colors hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <Icon size={20} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </nav>
     </header>

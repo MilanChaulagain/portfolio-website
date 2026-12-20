@@ -13,10 +13,10 @@ const Insights = () => (
       <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="mb-4 font-mono text-xs uppercase tracking-[0.24em] text-primary">
-            05 / Notes from the process
+            NOTES FROM THE PROCESS
           </p>
           <h2 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-            Thoughts, experiments & engineering notes.
+            Things I’m thinking through.
           </h2>
         </div>
         <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
@@ -49,11 +49,11 @@ const Insights = () => (
               Editorial desk · No posts yet
             </p>
             <h3 className="mt-5 text-2xl font-semibold tracking-tight sm:text-3xl">
-              The best notes start with a good question.
+              I’m still working on the first one.
             </h3>
             <p className="mt-4 leading-7 text-muted-foreground">
-              I haven’t published articles or research explorations here yet. This space is ready
-              for practical tutorials, project retrospectives, and ideas worth sharing.
+              There aren’t any published articles or research notes here yet. When I have something
+              useful to share, this is where it will appear.
             </p>
           </div>
           <ul className="flex flex-wrap gap-2 md:max-w-64 md:justify-end">

@@ -28,7 +28,7 @@ const Projects = () => {
               03 / Selected work
             </p>
             <h2 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
-              Built to solve real problems.
+              Things I've been building.
             </h2>
           </div>
           <p className="max-w-lg leading-7 text-muted-foreground md:justify-self-end">

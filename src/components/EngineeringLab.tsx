@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowUpRight, Bot, Cpu, Database, Network, Server } from "lucide-react";
 import { explorationTopics } from "@/data/portfolio";
 import DeveloperTerminal from "@/components/DeveloperTerminal";
@@ -14,6 +14,21 @@ const icons = {
 const EngineeringLab = () => {
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
   const selectedTopicDetails = explorationTopics.find((topic) => topic.title === selectedTopic);
+
+  useEffect(() => {
+    const selectTopicFromHash = () => {
+      const selected = explorationTopics.find(
+        (topic) =>
+          `#lab-topic-${topic.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}` ===
+          window.location.hash
+      );
+      if (selected) setSelectedTopic(selected.title);
+    };
+
+    selectTopicFromHash();
+    window.addEventListener("hashchange", selectTopicFromHash);
+    return () => window.removeEventListener("hashchange", selectTopicFromHash);
+  }, []);
 
   return (
     <section id="lab" className="scroll-mt-24 px-6 py-24 md:px-8 lg:py-32">
@@ -41,6 +56,7 @@ const EngineeringLab = () => {
                 return (
                   <button
                     key={topic.title}
+                    id={`lab-topic-${topic.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`}
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => setSelectedTopic(isSelected ? null : topic.title)}

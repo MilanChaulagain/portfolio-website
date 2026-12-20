@@ -27,7 +27,7 @@ const Footer = () => {
             Milan <span className="text-primary">Chaulagain</span>
           </a>
           <p className="mt-3 max-w-md text-sm leading-6 text-muted-foreground">
-            Exploring software engineering, AI, and data systems—one thoughtful build at a time.
+            Learning deeply, building practical things, and sharing what I learn along the way.
           </p>
         </div>
 

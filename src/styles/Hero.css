@@ -1,0 +1,544 @@
+
+/* =========================================
+   HERO BACKGROUND
+   Restrained cinematic technology aesthetic
+========================================= */
+
+.hero-section {
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      hsl(var(--primary) / 0.055),
+      transparent 55%
+    ),
+    hsl(var(--background));
+}
+
+/* Full background scene */
+
+.hero-backdrop {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: paint;
+}
+
+/* =========================================
+   ATMOSPHERIC LIGHTING
+========================================= */
+
+.hero-backdrop__glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  will-change: transform;
+}
+
+.hero-backdrop__glow--one {
+  top: 2%;
+  right: 8%;
+  width: min(40vw, 520px);
+  aspect-ratio: 1;
+  background: hsl(var(--primary) / 0.105);
+  animation: ambient-drift-one 19s ease-in-out infinite alternate;
+}
+
+.hero-backdrop__glow--two {
+  bottom: -30%;
+  left: 5%;
+  width: min(35vw, 420px);
+  aspect-ratio: 1;
+  background: hsl(var(--primary) / 0.07);
+  animation: ambient-drift-two 23s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   PERSPECTIVE GRID
+========================================= */
+
+.hero-backdrop__grid {
+  position: absolute;
+  inset: -20%;
+  opacity: 0.48;
+
+  background-image:
+    linear-gradient(
+      to right,
+      hsl(var(--foreground) / 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      hsl(var(--foreground) / 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 68px 68px;
+
+  transform:
+    perspective(1000px)
+    rotateX(52deg)
+    scale(1.35);
+
+  transform-origin: center 75%;
+
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    black 12%,
+    transparent 72%
+  );
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black 12%,
+    transparent 72%
+  );
+
+  animation: grid-drift 45s linear infinite;
+}
+
+/* =========================================
+   CIRCUIT PATHWAYS
+========================================= */
+
+.hero-backdrop__circuit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.8;
+}
+
+.circuit-base path {
+  stroke: hsl(var(--primary) / 0.16);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.circuit-flow path {
+  stroke: hsl(var(--primary) / 0.48);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 2 19;
+
+  animation: circuit-travel 28s linear infinite;
+}
+
+.circuit-nodes circle {
+  fill: hsl(var(--primary));
+  opacity: 0.65;
+  filter: drop-shadow(0 0 5px hsl(var(--primary) / 0.6));
+
+  animation: node-pulse 4s ease-in-out infinite alternate;
+}
+
+.circuit-nodes circle:nth-child(even) {
+  animation-delay: 1.8s;
+}
+
+/* =========================================
+   FLOATING TECH ELEMENTS
+========================================= */
+
+.hero-float {
+  position: absolute;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  min-width: 135px;
+  padding: 11px 15px;
+
+  border: 1px solid hsl(var(--primary) / 0.19);
+  border-radius: 12px;
+
+  background: hsl(var(--card) / 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 12px 35px hsl(var(--background) / 0.35),
+    inset 0 1px hsl(var(--foreground) / 0.045);
+
+  animation: float-element 9s ease-in-out infinite;
+}
+
+.hero-float__icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  place-items: center;
+
+  border: 1px solid hsl(var(--primary) / 0.15);
+  border-radius: 9px;
+
+  color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.09);
+}
+
+.hero-float__text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.hero-float__text strong {
+  color: hsl(var(--foreground));
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.hero-float__text small {
+  color: hsl(var(--muted-foreground));
+  font-size: 10px;
+}
+
+/* Independent movement creates natural variation */
+
+.hero-float--backend {
+  top: 17%;
+  right: 10%;
+  animation-delay: -2s;
+}
+
+.hero-float--data {
+  top: 56%;
+  right: 3%;
+  animation-delay: -5s;
+}
+
+.hero-float--workflow {
+  bottom: 9%;
+  right: 30%;
+  animation-delay: -7s;
+}
+
+/* =========================================
+   SLOW AMBIENT LIGHT PASS
+========================================= */
+
+.hero-backdrop__light-pass {
+  position: absolute;
+  top: -30%;
+  left: -25%;
+  width: 25%;
+  height: 160%;
+
+  transform: rotate(25deg);
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsl(var(--primary) / 0.025),
+    transparent
+  );
+
+  filter: blur(20px);
+  animation: light-pass 22s ease-in-out infinite;
+}
+
+/* =========================================
+   PROFILE IMAGE FRAME
+========================================= */
+
+.hero-portrait-wrap {
+  isolation: isolate;
+}
+
+.hero-portrait-decoration {
+  position: absolute;
+  z-index: -1;
+  inset: 7% -5% -5% 7%;
+
+  border: 1px solid hsl(var(--primary) / 0.23);
+  border-radius: 2rem;
+
+  transform: rotate(-4deg);
+  transition:
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 500ms ease;
+}
+
+.hero-portrait-wrap:hover .hero-portrait-decoration {
+  transform: rotate(-2deg) translateY(-4px);
+  border-color: hsl(var(--primary) / 0.42);
+}
+
+.hero-portrait-frame {
+  position: relative;
+  overflow: hidden;
+
+  border-radius: 1.6rem;
+  background: hsl(var(--card));
+
+  box-shadow:
+    0 35px 90px hsl(var(--background) / 0.5),
+    0 0 50px hsl(var(--primary) / 0.07);
+}
+
+.hero-portrait-frame::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid hsl(var(--foreground) / 0.07);
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
+
+.hero-portrait-frame img {
+  display: block;
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.hero-portrait-wrap:hover .hero-portrait-frame img {
+  transform: scale(1.025);
+}
+
+/* =========================================
+   TITLE ACCENT
+========================================= */
+
+.hero-title-highlight {
+  color: transparent;
+  background-image: linear-gradient(
+    110deg,
+    hsl(var(--primary)),
+    hsl(var(--primary) / 0.72) 55%,
+    hsl(var(--foreground) / 0.85)
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+/* =========================================
+   STATUS INDICATOR
+========================================= */
+
+.hero-status-dot {
+  position: relative;
+  display: inline-block;
+
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: hsl(var(--primary));
+  box-shadow: 0 0 10px hsl(var(--primary) / 0.65);
+}
+
+.hero-status-dot::after {
+  position: absolute;
+  inset: -4px;
+
+  border: 1px solid hsl(var(--primary) / 0.45);
+  border-radius: 50%;
+
+  content: "";
+  animation: status-pulse 2.5s ease-out infinite;
+}
+
+/* =========================================
+   SOCIAL LINKS
+========================================= */
+
+.hero-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px;
+
+  border: 1px solid hsl(var(--border));
+  border-radius: 50%;
+
+  color: hsl(var(--muted-foreground));
+  background: hsl(var(--background) / 0.35);
+
+  transition:
+    color 220ms ease,
+    border-color 220ms ease,
+    background 220ms ease,
+    transform 220ms ease;
+}
+
+.hero-social-link:hover {
+  color: hsl(var(--primary));
+  border-color: hsl(var(--primary) / 0.45);
+  background: hsl(var(--primary) / 0.08);
+  transform: translateY(-3px);
+}
+
+.hero-social-link:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 4px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes circuit-travel {
+  to {
+    stroke-dashoffset: -420;
+  }
+}
+
+@keyframes node-pulse {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 0.95;
+  }
+}
+
+@keyframes float-element {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -13px, 0);
+  }
+}
+
+@keyframes ambient-drift-one {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(-45px, 35px, 0) scale(1.15);
+  }
+}
+
+@keyframes ambient-drift-two {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(55px, -35px, 0) scale(1.12);
+  }
+}
+
+@keyframes grid-drift {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 68px 68px;
+  }
+}
+
+@keyframes light-pass {
+  0%, 100% {
+    left: -30%;
+    opacity: 0;
+  }
+
+  35% {
+    opacity: 0.8;
+  }
+
+  70% {
+    opacity: 0.25;
+  }
+
+  90% {
+    left: 115%;
+    opacity: 0;
+  }
+}
+
+@keyframes status-pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1024px) {
+  .hero-float--backend {
+    right: 4%;
+  }
+
+  .hero-float--data {
+    right: 0;
+  }
+
+  .hero-float--workflow {
+    right: 24%;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-backdrop__grid {
+    background-size: 48px 48px;
+    opacity: 0.3;
+  }
+
+  .hero-backdrop__circuit {
+    opacity: 0.42;
+  }
+
+  .hero-float {
+    display: none;
+  }
+
+  .hero-backdrop__glow--one {
+    width: 75vw;
+    right: -25%;
+  }
+
+  .hero-backdrop__glow--two {
+    width: 70vw;
+    left: -25%;
+  }
+
+  .hero-portrait-decoration {
+    inset: 5% -3% -3% 5%;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY: REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-backdrop *,
+  .hero-portrait-decoration,
+  .hero-portrait-frame img,
+  .hero-social-link {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .hero-backdrop__grid {
+    transform: perspective(1000px) rotateX(52deg) scale(1.35);
+  }
+}

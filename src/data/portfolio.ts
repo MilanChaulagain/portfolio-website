@@ -17,7 +17,9 @@ export const profile = {
   },
   links: {
     github: "https://github.com/MilanChaulagain",
-    linkedin: "https://www.linkedin.com/in/milan-chaulagain-b49440248/"
+    linkedin: "https://www.linkedin.com/in/milan-chaulagain-b49440248/",
+    youtube: "https://www.youtube.com/@MilanChaulagainOfficial",
+    facebook: "https://www.facebook.com/Milan.Chaulagain.np/"
   }
 };
 
